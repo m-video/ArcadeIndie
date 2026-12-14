@@ -99,10 +99,46 @@ body.skin-neon, body.skin-ember{ transition: background .45s ease, color .3s eas
 
 </style>
 <style>
-#ctxMenu{ font-family:"MS Sans Serif",Tahoma,Verdana,Arial,sans-serif; font-size:13px; color:#000; background:#c0c0c0; border:2px solid; border-color:#fff #404040 #404040 #fff; box-shadow:2px 2px 0 #000; padding:2px; min-width:220px; user-select:none; }
-#ctxMenu .ctx-item{ padding:3px 22px; cursor:default; white-space:nowrap; }
-#ctxMenu .ctx-item:hover{ background:#000080; color:#fff; }
-#ctxMenu .ctx-sep{ height:0; margin:3px 2px; border-top:1px solid #808080; border-bottom:1px solid #fff; }
+#ctxMenu{ font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif; font-size:13px; color:#e2e8f0; background:#16161b; border:1px solid rgba(255,255,255,.08); border-radius:10px; box-shadow:0 18px 40px -12px rgba(0,0,0,.75); padding:5px; min-width:230px; user-select:none; }
+#ctxMenu .ctx-item{ display:flex; align-items:center; padding:7px 12px; border-radius:7px; cursor:default; white-space:nowrap; color:#cbd5e1; }
+#ctxMenu .ctx-item:hover{ background:rgba(124,92,252,.2); color:#fff; }
+#ctxMenu .ctx-sep{ height:1px; margin:5px 8px; background:rgba(255,255,255,.07); }
+/* ---- Portal de subida ---- */
+.pt-step{display:flex;align-items:center;gap:10px;font-weight:800;color:#f1f5f9;font-size:14px}
+.pt-step span{width:24px;height:24px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(135deg,#7c5cfc,#00f2fe);color:#0a0a0c;font-size:12px;font-weight:900;flex-shrink:0}
+.pt-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;aspect-ratio:16/9;max-height:240px;border:2px dashed rgba(0,242,254,.28);border-radius:16px;background:rgba(255,255,255,.02);cursor:pointer;overflow:hidden;transition:border-color .2s,background .2s}
+.pt-drop:hover,.pt-drop.drag{border-color:#00f2fe;background:rgba(0,242,254,.06)}
+.pt-drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pt-drop.has-img{border-style:solid;border-color:rgba(52,211,153,.6)}
+.pt-empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;pointer-events:none}
+.pt-ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(124,92,252,.18);color:#c4b5fd;font-size:18px}
+.pt-drop-row{display:flex;align-items:center;gap:12px;padding:14px 16px;border:2px dashed rgba(124,92,252,.35);border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s}
+.pt-drop-row:hover,.pt-drop-row.drag{border-color:#7c5cfc;background:rgba(124,92,252,.08)}
+.pt-drop-row.has-file{border-style:solid;border-color:rgba(52,211,153,.6)}
+.pt-field{width:100%;height:42px;padding:0 14px;border-radius:12px;background:#18181b;border:1px solid rgba(255,255,255,.08);color:#f1f5f9;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.pt-field:focus{border-color:#00f2fe;box-shadow:0 0 0 3px rgba(0,242,254,.15)}
+.pt-label{display:block;font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.pt-btn-ghost{height:42px;padding:0 18px;border-radius:12px;background:#18181b;border:1px solid rgba(255,255,255,.1);color:#cbd5e1;font-weight:700;font-size:13px}
+.pt-btn-ghost:hover{color:#fff;border-color:rgba(255,255,255,.25)}
+.pt-btn-main{height:42px;padding:0 22px;border-radius:12px;background:linear-gradient(90deg,#7c5cfc,#38bdf8);color:#0a0a0c;font-weight:900;font-size:13px;box-shadow:0 10px 30px -10px rgba(124,92,252,.6);transition:transform .15s,opacity .2s}
+.pt-btn-main:hover{transform:translateY(-1px)}
+.pt-btn-main:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.pt-check{display:flex;gap:10px;align-items:flex-start;color:#94a3b8;font-size:12px;line-height:1.5}
+.pt-check i{color:#34d399;margin-top:2px}
+.pt-hero{position:relative;border-radius:20px;overflow:hidden;padding:28px 28px 24px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,#1e1b4b 0%,#0f172a 55%,#134e4a 100%);box-shadow:0 24px 60px -30px rgba(0,242,254,.35)}
+.pt-hero::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(0,242,254,.3),transparent 70%);pointer-events:none}
+.pt-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+.pt-pill{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:12px;font-weight:700;color:#64748b;transition:all .25s}
+.pt-pill span{width:22px;height:22px;border-radius:999px;display:grid;place-items:center;font-size:11px;font-weight:900;background:#18181b;color:#94a3b8}
+.pt-pill.active{color:#e0f2fe;border-color:rgba(0,242,254,.45);box-shadow:0 0 18px -6px rgba(0,242,254,.5)}
+.pt-pill.active span{background:linear-gradient(135deg,#7c5cfc,#00f2fe);color:#0a0a0c}
+.pt-pill.done{color:#a7f3d0;border-color:rgba(52,211,153,.4)}
+.pt-pill.done span{background:#34d399;color:#0a0a0c}
+.pt-card{animation:ptIn .45s cubic-bezier(.2,.7,.2,1) both}
+.pt-card:nth-child(2){animation-delay:.08s}
+@keyframes ptIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pt-count{font-size:11px;color:#64748b;text-align:right;margin-top:4px;font-variant-numeric:tabular-nums}
+.pt-footnote{font-size:11px;color:#64748b}
 </style>
 </head>
 <body class="bg-dark-950 text-slate-100 font-sans overflow-hidden" style="height:100vh;display:flex;margin:0;background:#0a0a0c;color:#f1f5f9;">
@@ -250,40 +286,89 @@ body.skin-neon, body.skin-ember{ transition: background .45s ease, color .3s eas
 
     </div>
 
-    <div id="portalView" class="hidden px-4 py-6 pb-16">
-      <div class="max-w-2xl mx-auto">
-        <h2 class="sec-title mb-1">Portal de subida</h2>
-        <p class="text-xs text-slate-400 mb-5">Sube tu juego en HTML con su nombre y su portada. Al enviarlo, llega al buzón de ArcadeIndie para revisión.</p>
-        <div class="glass rounded-2xl border border-white/10 p-5 space-y-4">
-          <div>
-            <label class="text-[11px] text-slate-400 font-bold">Nombre del juego</label>
-            <input id="portalName" maxlength="60" placeholder="Ej: Snake Neón" class="w-full h-10 px-3 rounded-xl bg-dark-700 border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-neon-cyan">
+    <div id="portalView" class="hidden px-4 py-8 pb-16">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <header class="pt-hero pt-card">
+          <p class="text-[11px] font-black uppercase tracking-[0.2em] text-neon-cyan">Portal de creadores</p>
+          <h2 class="font-display text-3xl font-black text-white mt-1">Sube tu juego</h2>
+          <p class="text-sm text-slate-300/80 mt-1 max-w-xl">Completa los tres pasos. Tu envío llega al buzón de ArcadeIndie para revisión antes de publicarse.</p>
+          <div class="pt-pills" aria-label="Progreso">
+            <div id="ptPill1" class="pt-pill active"><span>1</span>Datos</div>
+            <div id="ptPill2" class="pt-pill"><span>2</span>Portada</div>
+            <div id="ptPill3" class="pt-pill"><span>3</span>Archivo</div>
           </div>
-          <div>
-            <label class="text-[11px] text-slate-400 font-bold">Categoría</label>
-            <select id="portalCategory" class="w-full h-10 px-3 rounded-xl bg-dark-700 border border-white/10 text-sm text-white">
-              <option value="arcade">Arcade</option><option value="action">Acción</option><option value="puzzle">Puzzle</option>
-              <option value="sports">Deportes</option><option value="racing">Carreras</option><option value="adventure">Aventura</option>
-              <option value="io">.io</option><option value="obby">Obby</option>
-            </select>
-          </div>
-          <div>
-            <label class="text-[11px] text-slate-400 font-bold">Portada (archivo de imagen)</label>
-            <div class="flex items-center gap-3 mt-1">
-              <img id="portalCoverPreview" alt="" class="hidden w-24 h-24 rounded-xl object-cover bg-dark-700 border border-white/10">
-              <input id="portalCover" type="file" accept="image/*" onchange="portalPickCover(this)" class="text-xs text-slate-300">
+        </header>
+
+        <div class="grid md:grid-cols-5 gap-5">
+          <section class="md:col-span-3 glass rounded-2xl border border-white/10 p-6 space-y-7 pt-card">
+            <div class="space-y-3">
+              <p class="pt-step"><span>1</span> Datos del juego</p>
+              <div class="grid sm:grid-cols-5 gap-3">
+                <div class="sm:col-span-3">
+                  <label class="pt-label" for="portalName">Nombre</label>
+                  <input id="portalName" maxlength="60" placeholder="Ej: Snake Neón" oninput="portalSyncPreview()" autocomplete="off" class="pt-field">
+                  <p id="portalCount" class="pt-count">0/60</p>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="pt-label" for="portalCategory">Categoría</label>
+                  <select id="portalCategory" class="pt-field">
+                    <option value="arcade">Arcade</option><option value="action">Acción</option><option value="puzzle">Puzzle</option>
+                    <option value="sports">Deportes</option><option value="racing">Carreras</option><option value="adventure">Aventura</option>
+                    <option value="io">.io</option><option value="obby">Obby</option>
+                  </select>
+                </div>
+              </div>
             </div>
-          </div>
-          <div>
-            <label class="text-[11px] text-slate-400 font-bold">Archivo del juego (.html)</label>
-            <input id="portalHtml" type="file" accept=".html,.htm,text/html" onchange="portalPickHtml(this)" class="mt-1 block text-xs text-slate-300">
-            <p id="portalHtmlInfo" class="text-[11px] text-slate-500 mt-1"></p>
-          </div>
-          <p class="text-[11px] text-slate-500">Máximo 600 KB de HTML. Todo el juego debe ir en un solo archivo (CSS y JS incluidos).</p>
-          <div class="flex justify-end gap-2 pt-2">
-            <button onclick="goHome()" class="h-10 px-4 rounded-xl bg-dark-700 border border-white/10 text-sm font-bold">Cancelar</button>
-            <button id="portalSubmitBtn" onclick="submitPortalGame()" class="h-10 px-5 rounded-xl bg-gradient-to-r from-neon-purple to-neon-blue text-dark-950 font-black text-sm">Enviar juego</button>
-          </div>
+
+            <div class="space-y-3">
+              <p class="pt-step"><span>2</span> Portada</p>
+              <label id="portalCoverDrop" class="pt-drop block">
+                <img id="portalCoverPreview" alt="" class="hidden">
+                <div id="portalCoverEmpty" class="pt-empty">
+                  <div class="pt-ico"><i class="fa-regular fa-image"></i></div>
+                  <p class="text-sm font-bold text-slate-200">Arrastra la imagen aquí</p>
+                  <p class="text-[11px] text-slate-500">o haz clic para elegirla · PNG, JPG o WebP</p>
+                </div>
+                <input id="portalCover" type="file" accept="image/*" class="hidden" onchange="portalPickCover(this)">
+              </label>
+            </div>
+
+            <div class="space-y-3">
+              <p class="pt-step"><span>3</span> Archivo del juego</p>
+              <label id="portalHtmlDrop" class="pt-drop-row">
+                <div class="pt-ico shrink-0"><i class="fa-solid fa-file-code"></i></div>
+                <div class="min-w-0 flex-1">
+                  <p id="portalHtmlInfo" class="text-sm font-bold text-slate-200 truncate">Arrastra tu .html aquí o haz clic para elegirlo</p>
+                  <p class="text-[11px] text-slate-500">Un solo archivo, con CSS y JS incluidos</p>
+                </div>
+                <input id="portalHtml" type="file" accept=".html,.htm,text/html" class="hidden" onchange="portalPickHtml(this)">
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-5 border-t border-white/10">
+              <p class="pt-footnote">Máximo 600 KB de HTML</p>
+              <div class="flex gap-2">
+                <button onclick="goHome()" class="pt-btn-ghost">Cancelar</button>
+                <button id="portalSubmitBtn" onclick="submitPortalGame()" class="pt-btn-main"><i class="fa-solid fa-paper-plane mr-1.5"></i>Enviar juego</button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="md:col-span-2 space-y-4">
+            <div class="glass rounded-2xl border border-white/10 p-5 pt-card">
+              <p class="text-[11px] font-black uppercase tracking-[0.15em] text-slate-400 mb-4">Vista previa en el catálogo</p>
+              <article class="gc" style="max-width:220px;margin:0 auto;">
+                <div class="th"><img id="portalLiveThumb" src="" alt=""></div>
+                <div class="lb" id="portalLiveTitle">Tu juego</div>
+              </article>
+            </div>
+            <div class="glass rounded-2xl border border-white/10 p-5 space-y-3 pt-card">
+              <p class="text-[11px] font-black uppercase tracking-[0.15em] text-slate-400">Antes de enviar</p>
+              <p class="pt-check"><i class="fa-solid fa-circle-check"></i> El juego carga sin depender de archivos externos.</p>
+              <p class="pt-check"><i class="fa-solid fa-circle-check"></i> La portada es horizontal (16:9) para que se vea bien.</p>
+              <p class="pt-check"><i class="fa-solid fa-circle-check"></i> Tu cuenta debe tener sesión iniciada para enviar.</p>
+            </div>
+          </aside>
         </div>
       </div>
     </div>
@@ -1035,14 +1120,44 @@ function showMainView(id){
 function openPortal(){
   closePlayer(); showMainView('portalView'); nav('portal');
   document.getElementById('content').scrollTop=0;
+  portalCoverUI();
+}
+function portalSyncPreview(){
+  const name=document.getElementById('portalName').value.trim();
+  document.getElementById('portalLiveTitle').textContent=name||'Tu juego';
+  document.getElementById('portalLiveThumb').src=portalCoverDataUrl||FB_PLACEHOLDER;
+  document.getElementById('portalCount').textContent=document.getElementById('portalName').value.length+'/60';
+  portalProgress();
+}
+function portalProgress(){
+  const done=[
+    !!document.getElementById('portalName').value.trim(),
+    !!portalCoverDataUrl,
+    !!portalHtmlText
+  ];
+  let active=done.indexOf(false); if(active<0) active=2;
+  done.forEach((d,i)=>{
+    const pill=document.getElementById('ptPill'+(i+1));
+    pill.classList.toggle('done', d);
+    pill.classList.toggle('active', i===active && !d);
+  });
+}
+function portalCoverUI(){
+  const pv=document.getElementById('portalCoverPreview');
+  const empty=document.getElementById('portalCoverEmpty');
+  const box=document.getElementById('portalCoverDrop');
+  if(portalCoverDataUrl){
+    pv.src=portalCoverDataUrl; pv.classList.remove('hidden'); empty.classList.add('hidden'); box.classList.add('has-img');
+  } else {
+    pv.removeAttribute('src'); pv.classList.add('hidden'); empty.classList.remove('hidden'); box.classList.remove('has-img');
+  }
+  portalSyncPreview();
 }
 function portalPickCover(input){
   const f=input.files&&input.files[0];
   portalCoverDataUrl=null;
-  const pv=document.getElementById('portalCoverPreview');
-  pv.classList.add('hidden'); pv.removeAttribute('src');
-  if(!f) return;
-  if(!f.type.startsWith('image/')){ showToast('Error','La portada debe ser una imagen'); input.value=''; return; }
+  if(!f){ portalCoverUI(); return; }
+  if(!f.type.startsWith('image/')){ showToast('Error','La portada debe ser una imagen'); input.value=''; portalCoverUI(); return; }
   const url=URL.createObjectURL(f);
   const img=new Image();
   img.onload=()=>{
@@ -1054,26 +1169,29 @@ function portalPickCover(input){
     ctx.drawImage(img,0,0,w,h);
     portalCoverDataUrl=c.toDataURL('image/jpeg',0.82);
     URL.revokeObjectURL(url);
-    pv.src=portalCoverDataUrl; pv.classList.remove('hidden');
+    portalCoverUI();
   };
-  img.onerror=()=>{ URL.revokeObjectURL(url); showToast('Error','No se pudo leer la imagen'); input.value=''; };
+  img.onerror=()=>{ URL.revokeObjectURL(url); showToast('Error','No se pudo leer la imagen'); input.value=''; portalCoverUI(); };
   img.src=url;
 }
 function portalPickHtml(input){
   const f=input.files&&input.files[0];
   const info=document.getElementById('portalHtmlInfo');
-  portalHtmlText=null; info.textContent='';
-  if(!f) return;
-  if(f.size>600*1024){ showToast('Error','El HTML supera los 600 KB'); input.value=''; return; }
+  const box=document.getElementById('portalHtmlDrop');
+  portalHtmlText=null;
+  if(!f){ info.textContent='Arrastra tu .html aquí o haz clic para elegirlo'; box.classList.remove('has-file'); portalSyncPreview(); return; }
+  if(f.size>600*1024){ showToast('Error','El HTML supera los 600 KB'); input.value=''; info.textContent='Arrastra tu .html aquí o haz clic para elegirlo'; box.classList.remove('has-file'); return; }
   const r=new FileReader();
   r.onload=e=>{
     portalHtmlText=e.target.result;
     info.textContent=f.name+' · '+Math.max(1,Math.round(f.size/1024))+' KB';
+    box.classList.add('has-file');
     const nameEl=document.getElementById('portalName');
     if(!nameEl.value.trim()){
       const clean=f.name.replace(/\.[^/.]+$/,'');
       nameEl.value=clean.charAt(0).toUpperCase()+clean.slice(1);
     }
+    portalSyncPreview();
   };
   r.readAsText(f);
 }
@@ -1082,10 +1200,24 @@ function resetPortalForm(){
   document.getElementById('portalCategory').value='arcade';
   document.getElementById('portalCover').value='';
   document.getElementById('portalHtml').value='';
-  document.getElementById('portalHtmlInfo').textContent='';
-  const pv=document.getElementById('portalCoverPreview'); pv.classList.add('hidden'); pv.removeAttribute('src');
   portalCoverDataUrl=null; portalHtmlText=null;
+  portalCoverUI();
+  document.getElementById('portalHtmlInfo').textContent='Arrastra tu .html aquí o haz clic para elegirlo';
+  document.getElementById('portalHtmlDrop').classList.remove('has-file');
 }
+function portalBindDrop(zoneId, inputId){
+  const z=document.getElementById(zoneId), inp=document.getElementById(inputId);
+  if(!z||!inp) return;
+  ['dragenter','dragover'].forEach(ev=>z.addEventListener(ev,e=>{ e.preventDefault(); z.classList.add('drag'); }));
+  ['dragleave','drop'].forEach(ev=>z.addEventListener(ev,e=>{ e.preventDefault(); z.classList.remove('drag'); }));
+  z.addEventListener('drop',e=>{
+    const files=e.dataTransfer&&e.dataTransfer.files;
+    if(!files||!files.length) return;
+    inp.files=files; inp.dispatchEvent(new Event('change'));
+  });
+}
+portalBindDrop('portalCoverDrop','portalCover');
+portalBindDrop('portalHtmlDrop','portalHtml');
 async function submitPortalGame(){
   if(!currentUser){ openAuthModal(); return showToast('Atención','Inicia sesión para subir tu juego'); }
   const name=document.getElementById('portalName').value.trim();
@@ -1273,51 +1405,28 @@ document.addEventListener('keydown', e=>{
   closePlayer();
 });
 
-/* ===== SPLASH LOADER (10s, +10% / s) ===== */
+/* ===== SPLASH LOADER (rápido) ===== */
 (function runSplash(){
-  const screen = document.getElementById('splashScreen');
-  const bar = document.getElementById('splashBar');
-  const pct = document.getElementById('splashPct');
-  const status = document.getElementById('splashStatus');
+  const screen=document.getElementById('splashScreen');
+  const bar=document.getElementById('splashBar');
+  const pct=document.getElementById('splashPct');
+  const status=document.getElementById('splashStatus');
   if(!screen) return;
-
-  const messages = [
-    'Iniciando...',
-    'Conectando a la nube...',
-    'Cargando catálogo Clásico...',
-    'Cargando catálogo de juegos...',
-    'Preparando Events...',
-    'Sincronizando datos...',
-    'Optimizando gráficos...',
-    'Casi listo...',
-    'Últimos ajustes...',
-    '¡Bienvenido a ArcadeIndie!'
-  ];
-
-  let progress = 0;
-  const tick = setInterval(() => {
-    progress += 10;
-    if(progress > 100) progress = 100;
-    bar.style.width = progress + '%';
-    pct.textContent = progress + '%';
-    const idx = Math.min(Math.floor(progress / 10), messages.length - 1);
-    status.textContent = messages[idx];
-
-    if(progress >= 100){
+  const messages=['Iniciando...','Cargando catálogo...','¡Listo!'];
+  let progress=0;
+  const tick=setInterval(()=>{
+    progress=Math.min(100, progress+10);
+    bar.style.width=progress+'%';
+    pct.textContent=progress+'%';
+    status.textContent=messages[progress>=100?2:(progress>=50?1:0)];
+    if(progress>=100){
       clearInterval(tick);
-      setTimeout(() => {
-        screen.style.opacity = '0';
-        screen.style.pointerEvents = 'none';
-        setTimeout(() => {
-          screen.remove();
-          try { setHomeMode(currentHomeMode || 'classic'); } catch(e) {}
-        }, 700);
-      }, 350);
+      screen.style.opacity='0';
+      screen.style.pointerEvents='none';
+      setTimeout(()=>screen.remove(), 350);
     }
-  }, 1000);
+  }, 60);
 })();
-
-
 
 /* ========================================================================
    PAGE SKINS — por EVENTO (Navidad, Halloween, Verano, etc.)
